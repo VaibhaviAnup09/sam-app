@@ -1,0 +1,45 @@
+version = 0.1
+
+[1]
+[1.global]
+[1.global.parameters]
+stack_name = "aws-sam-cli-managed-dev-pipeline-resources"
+s3_prefix = "aws-sam-cli-managed-dev-pipeline-resources"
+s3_bucket = "aws-sam-cli-managed-dev-pipeline-r-artifactsbucket-jo4xbrbxlmqu"
+region = "eu-west-1"
+
+[1.deploy]
+[1.deploy.parameters]
+template = "packaged-testing.yaml"
+fail_on_empty_changeset = false
+capabilities = "CAPABILITY_IAM"
+# parameter_overrides = ""
+
+# ############################################## #
+
+[2]
+[2.global]
+[2.global.parameters]
+stack_name = "aws-sam-cli-managed-prod-pipeline-resources"
+s3_prefix = "aws-sam-cli-managed-prod-pipeline-resources"
+s3_bucket = "aws-sam-cli-managed-prod-pipeline--artifactsbucket-ri68rrf59n3e"
+region = "eu-west-1"
+
+[2.deploy]
+[2.deploy.parameters]
+template = "packaged-prod.yaml"
+fail_on_empty_changeset = false
+capabilities = "CAPABILITY_IAM"
+# parameter_overrides = ""
+
+# ############################################## #
+
+[pipeline]
+[pipeline.deploy]
+[pipeline.deploy.parameters]
+stack_name = "completestack"
+s3_prefix = "completestack"
+resolve_s3 = true
+fail_on_empty_changeset = false
+template = "codepipeline.yaml"
+capabilities = "CAPABILITY_IAM"
